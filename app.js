@@ -26,7 +26,6 @@ const APPS = [
   // 무역항
   { zone: 'social', img: 'tradegame', name: '교실 무역 탐험대', desc: '모둠마다 한 나라를 맡아 자원을 모으고 물건을 만들어 다른 나라와 사고팔아요.', tags: ['6학년 사회', '모둠끼리'], shared: true, url: 'https://trade-game-zeta.vercel.app/' },
   { zone: 'social', img: 'tradekorea', name: '무역의 시대', key: '고학년 경제 발전', desc: '1953년 부산항에서 시작해 시대마다 정책을 고르며 우리나라 경제를 이끌어요.', tags: ['이야기 게임', '혼자 하기'], url: PAGES + 'trade-korea-1953/' },
-  { zone: 'social', img: 'baram', name: '바람섬 이장님', desc: '문제를 풀어 특산물을 모으고 무역으로 섬을 키워요.', tags: ['6학년 사회', '마을 경영'], kind: 'copy', url: 'https://docs.google.com/spreadsheets/d/1DAHqfvO0pVXa07Cvh9E_5t5mxYDeQlpZsCBeLoCMcn0/copy' },
   { zone: 'social', img: 'trademap', name: '우리 반 무역 지도', desc: '조사한 수출·수입 품목을 세계 지도 위에 화살표로 이어요.', tags: ['조사 활동', '함께 쓰는 지도'], shared: true, url: PAGES + 'worldtradingmap/' },
   { zone: 'social', img: 'climate', name: '기후 탐험대', desc: '네 곳의 기후 코어를 모으며 자연환경과 생활 모습을 연결해요.', tags: ['탐험 게임', '혼자 하기'], shared: true, url: PAGES + 'climategame/' },
   { zone: 'social', img: 'history', name: '피로 물든 계급장', key: '민주화', desc: '1979년부터 1987년까지를 따라가는 선택형 역사 이야기예요. 6학년 학생들이 쓴 이야기를 다듬었고, 국가 폭력과 죽음을 다뤄요.', tags: ['6학년 역사', '결말 7가지'], url: PAGES + 'simul_history_game/' },
