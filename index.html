@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>손생님의 블록섬</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="초등 수업에 쓰려고 만든 웹앱을 블록 섬 지도에 모았어요. 사회, 수학, 환경, 국어·SW, 교실 놀이, 학급 운영 앱을 골라 바로 열 수 있어요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="손생님의 블록섬">
+<meta property="og:description" content="초등 수업에 쓰려고 만든 웹앱을 블록 섬 지도에 모았어요.">
+<meta property="og:image" content="https://ssoonson.github.io/img/og.jpg">
+<meta name="theme-color" content="#36baba">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="img/island-day-s.webp" media="(max-width:700px)">
+<link rel="preload" as="image" href="img/island-day.webp" media="(min-width:701px)">
+</head>
+<body data-time="day">
+
+<main>
+<section class="map" id="map" aria-label="블록 섬 지도">
+  <div class="stage" id="stage">
+    <picture>
+      <source media="(max-width:700px)" srcset="img/island-day-s.webp">
+      <img class="island day" src="img/island-day.webp" width="1600" height="1000" alt="학교, 항구, 농장, 책 마을, 산과 강, 놀이마당이 있는 블록 섬" draggable="false">
+    </picture>
+    <img class="island night" id="night" width="1600" height="1000" alt="" draggable="false">
+    <img class="boat" src="img/boat.webp" width="90" height="84" alt="" draggable="false">
+  </div>
+  <nav class="signs" id="signs" aria-label="섬의 구역"></nav>
+
+  <header class="title">
+    <h1>손생님의 블록섬</h1>
+    <p>수업에 쓰려고 만든 앱 <span id="total"></span>개를 모았어요.<br>가고 싶은 곳을 눌러 보세요.</p>
+  </header>
+  <div class="tools">
+    <a class="btn" href="#list">목록에서 찾기</a>
+    <button class="btn" id="time" type="button">밤 보기</button>
+  </div>
+
+  <aside class="panel" id="panel" aria-labelledby="panel-name" hidden>
+    <div class="panel-head">
+      <div>
+        <h2 id="panel-name" tabindex="-1"></h2>
+        <p id="panel-desc"></p>
+      </div>
+      <button class="close" id="close" type="button" aria-label="섬 전체 보기">
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>
+      </button>
+    </div>
+    <div class="panel-apps" id="panel-apps"></div>
+    <div class="panel-nav">
+      <button class="btn" id="prev" type="button"></button>
+      <button class="btn" id="next" type="button"></button>
+    </div>
+  </aside>
+</section>
+
+<section class="list" id="list" aria-labelledby="list-name">
+  <div class="inner">
+    <h2 id="list-name">앱 목록</h2>
+    <div class="finder">
+      <label class="search"><span>이름이나 내용으로 찾기</span>
+        <input id="q" type="search" placeholder="예: 무역, 곱셈, 2학년" autocomplete="off"></label>
+      <div class="filters" id="filters" role="group" aria-label="구역별로 보기"></div>
+    </div>
+    <p class="count" id="count" role="status"></p>
+    <div id="cards"></div>
+    <noscript><p>앱 목록을 보려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+
+    <div class="notes">
+      <h2>쓰기 전에</h2>
+      <dl>
+        <div><dt>사본 만들기</dt><dd>구글 시트로 된 앱이에요. 내 드라이브에 사본을 만든 뒤, 시트 메뉴의 확장 프로그램에서 Apps Script를 열어 웹 앱으로 배포하면 우리 반 주소가 생겨요.</dd></div>
+        <div><dt>체험용</dt><dd>입력한 내용이 만든 사람 반의 저장소로 들어가는 앱이에요. 구경은 괜찮지만 학생 이름은 적지 마세요.</dd></div>
+        <div><dt>QR</dt><dd>전자칠판에 크게 띄워 학생 기기로 접속할 때 써요.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="inner">
+    <p>만든 사람: 손우재 (부산 명진초등학교 교사)</p>
+    <p><a href="https://github.com/ssoonson" target="_blank" rel="noopener">GitHub에서 보기</a></p>
+  </div>
+</footer>
+
+<dialog id="qr" aria-labelledby="qr-name">
+  <h2 id="qr-name"></h2>
+  <div id="qr-img"></div>
+  <p id="qr-url"></p>
+  <p id="qr-warn" class="warn"></p>
+  <button class="btn" id="qr-close" type="button">닫기</button>
+</dialog>
+
+<script src="qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
