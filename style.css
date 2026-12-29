@@ -146,3 +146,27 @@ dialog .btn{background:var(--sun);min-width:120px}
 @media(max-width:1180px) and (min-width:760px) and (min-height:561px){.title{top:18px}.title h1{font-size:40px}.title p{font-size:15px;line-height:1.45;margin-top:8px}}
 @media(max-height:700px) and (max-width:1100px) and (orientation:landscape){.title p{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.boat{transform:translate(120px,755px)}}
+
+/* 수업 찾기와 안내 */
+#options{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;color:white;padding-bottom:4px}
+#options label{font-size:14px;flex:1 1 116px}
+#options select{font:inherit;font-size:16px;display:block;margin-top:5px;background:var(--paper);color:var(--ink);width:100%;border:2px solid var(--edge);border-radius:9px;padding:8px;min-height:44px}
+.finder small,.back-map{color:white}
+.back-map{display:inline-block;padding:10px 0}
+#how{margin:auto;width:min(92vw,560px);height:auto;max-height:88dvh;overflow:auto;background:var(--paper);border:3px solid var(--edge);border-radius:18px;box-shadow:0 6px var(--edge);padding:22px;text-align:left;overscroll-behavior:contain}
+#how[open]{display:block}
+#how::backdrop{background:#10242dbb}
+#how form{float:right;margin:0 0 10px 10px}
+#how .btn{min-width:72px}
+#how h2{font-size:26px;padding:8px 0}
+#how h3{margin:18px 0 4px}
+#how p{color:var(--soft);font-size:15px;clear:both}
+#how .warn{background:#ffe7b2;color:#693818;padding:10px 14px;border-radius:10px;margin:14px 0}
+#how ol{padding-left:24px;margin:6px 0 20px}
+#how li{padding:4px 0 4px 4px}
+#how li::marker{font-weight:bold;color:#226958}
+.zone-menu{clear:both;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;padding:14px 0}
+.zone-jump{display:none}
+@media(max-width:899px) and (orientation:portrait),(max-width:899px) and (min-height:561px){
+.map:not(.close-up) .zone-jump{display:block;position:absolute;bottom:3px;left:50%;transform:translateX(-50%);border:0;background:var(--floor);font:inherit;font-size:14px;color:white;white-space:nowrap;padding:5px 14px;border-radius:18px;cursor:pointer}
+}
