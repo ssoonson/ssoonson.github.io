@@ -50,7 +50,7 @@ const APPS = [
   { zone: 'play', img: 'xmas', name: '크리스마스 트리 마을', key: '성탄 AR', desc: '손으로 만든 트리를 태블릿으로 찍으면 눈밭 마을에 심어져요.', tags: ['태블릿 카메라', '전자칠판'], shared: true, url: PAGES + 'christmas_ar/' },
   // 학교
   { zone: 'class', img: 'role', name: '1인 1역할 경매', key: '일인일역', desc: '이름으로 접속해 학급 역할을 경매해요. 5초 동안 새 호가가 없으면 낙찰돼요.', tags: ['역할 정하기', '반 전체 함께'], kind: 'copy', url: 'https://docs.google.com/spreadsheets/d/1ep6j7k-vt82O4G1z0Qz4x7p6_n_m3RCnUjtxzaZ8huI/copy' },
-  { zone: 'class', img: 'quizdraw', name: '문제 랜덤 뽑기', desc: '선생님이 방을 열고 학생은 번호나 별명으로 문제를 내요. 교사 탭을 닫기 전에 CSV로 저장하세요.', tags: ['전 과목', '방 코드 참여', '혼자 체험 가능'], url: PAGES + 'readingquiz/' },
+  { zone: 'class', img: 'quizdraw', name: '문제 랜덤 뽑기', desc: '학생이 QR이나 방 코드로 들어와 번호·별명으로 문제를 내요. 선생님은 무작위로 뽑고 복구키로 수업을 이어 가요.', tags: ['전 과목', '방 코드 참여', '혼자 체험 가능'], url: PAGES + 'readingquiz/' },
   { zone: 'class', img: 'canva', name: '우리 반 캔바 갤러리', desc: '캔바 작품 링크를 올리면 친구들이 크게 보고 댓글과 점수를 남겨요.', tags: ['작품 나누기', '반 전체 함께'], kind: 'copy', url: 'https://docs.google.com/spreadsheets/d/1a6ivSJQmSmY7LCEcLcSZ_VcPJUmLaYE_R1ShtpXj20M/copy' },
   // 블록 공방
   { zone: 'mc', img: 'mchappy', name: '행복 마을', key: '마크 SEL', desc: '감정을 블록으로 표현하고 마을을 함께 짓는 다섯 차시 수업의 월드, PPT, 활동지예요.', tags: ['사회정서 수업', '자료실'], kind: 'site', url: PAGES + 'mchappy/' },
