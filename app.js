@@ -26,7 +26,7 @@ const APPS = [
   // 무역항
   { zone: 'social', img: 'tradegame', name: '교실 무역 탐험대', desc: '모둠마다 한 나라를 맡아 자원을 모으고 물건을 만들어 다른 나라와 사고팔아요.', tags: ['6학년 사회', '모둠끼리'], shared: true, url: 'https://trade-game-zeta.vercel.app/' },
   { zone: 'social', img: 'tradekorea', name: '무역의 시대', key: '고학년 경제 발전', desc: '1953년 부산항에서 시작해 시대마다 정책을 고르며 우리나라 경제를 이끌어요.', tags: ['이야기 게임', '혼자 하기'], url: PAGES + 'trade-korea-1953/' },
-  { zone: 'social', img: 'trademap', name: '우리 반 무역 지도', desc: '조사한 수출·수입 품목을 세계 지도 위에 화살표로 이어요.', tags: ['조사 활동', '함께 쓰는 지도'], shared: true, url: PAGES + 'worldtradingmap/' },
+  { zone: 'social', img: 'trademap', name: '우리 반 무역 지도', desc: '조사한 수출·수입 품목을 세계 지도 위에 화살표로 이어요.', tags: ['조사 활동', '학급용 주소로 공동 작업'], shared: true, url: PAGES + 'worldtradingmap/' },
   { zone: 'social', img: 'climate', name: '기후 탐험대', desc: '네 곳의 기후 코어를 모으며 자연환경과 생활 모습을 연결해요.', tags: ['탐험 게임', '혼자 하기'], shared: true, url: PAGES + 'climategame/' },
   { zone: 'social', img: 'history', name: '피로 물든 계급장', key: '민주화', desc: '1979년부터 1987년까지를 따라가는 선택형 역사 이야기예요. 6학년 학생들이 쓴 이야기를 다듬었고, 국가 폭력과 죽음을 다뤄요.', tags: ['6학년 역사', '결말 7가지'], url: PAGES + 'simul_history_game/' },
   // 강과 산
@@ -228,7 +228,7 @@ const lessons = {
     "devices": "PC 태블릿",
     "steps": [
       "먼저 혼자 풀기에서 문장에 맞는 낱말을 골라요.",
-      "AI를 사용할 때는 이름, 학교, 연락처를 입력하지 않아요.",
+      "외부 AI 대화는 선택 사항이에요. 이름, 학교, 연락처를 입력하지 않아요.",
       "답변이 정확한지 국어사전이나 선생님과 확인하고 새 문장을 만들어요."
     ]
   },
@@ -311,7 +311,7 @@ const lessons = {
     "minutes": 20,
     "devices": "태블릿 카메라 전자칠판",
     "steps": [
-      "체험은 같은 기기 안에서만 보여요. 교실 활동은 교사 화면에서 학급 방을 먼저 준비하세요.",
+      "체험은 같은 브라우저 안에서만 보여요. 교실 활동은 교사 화면에서 학급 방을 먼저 준비하세요.",
       "학생은 교사 화면에 표시된 QR로 참여하세요. 얼굴과 이름표를 빼고 작품만 촬영해요.",
       "별명으로 심고 친구의 표현 방법을 감상해요. 교사가 보관할 사진과 정리 시점을 확인해요."
     ]
@@ -426,10 +426,13 @@ for (const a of APPS) {
       a.desc='헷갈리는 맞춤법을 혼자 연습해요. AI 대화는 안내를 읽고 선택할 수 있어요.'; break;
     case 'quizrace': case 'kong': a.extra=['2D로 열기',a.url+'?mode=2d']; break;
     case 'desk': a.open='일정 체험'; a.desc='바탕화면에 오늘 할 일과 일주일 일정을 보여 주는 Windows 위젯이에요. 웹에서 예시로 체험해요.';break;
-    case 'quizdraw': a.desc='혼자 문제 뽑기를 연습하거나 선생님이 만든 방에 참여해요. 수업 전 여러 기기에서 연결을 확인하세요.'; break;
+    case 'quizdraw': a.desc='혼자 문제 뽑기를 연습하거나 방 코드로 참여해요. 여러 기기에서 함께하려면 Supabase 연결이 필요해요.'; break;
     case 'bungeo': a.tags=['손동작 또는 터치','교실 TV']; break;
   }
-  if (l.group && !a.tags.some(t=>t.includes(l.group))) a.tags.unshift(l.group);
+  if(l.group) {
+    a.tags = a.tags.filter(t=>!/^([1-6](~[1-6])?학년|전 학년)( 사회| 수학| 국어| 역사| SW)?$/.test(t));
+    a.tags.unshift(l.group);
+  }
   if (l.minutes) a.tags.push('약 '+l.minutes+'분');
 }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -450,7 +453,7 @@ function card(a) {
   return `<article class="app" style="--c:${z.color}">
     <a class="pic" href="${esc(a.url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/apps/${a.img}.webp" width="640" height="480" alt="" loading="lazy"></a>
     <div class="txt"><h3>${esc(a.name)}</h3><p>${esc(a.desc)}</p><ul class="tags">${tags}</ul>${a.shared ? `<p class="warn">${WARN}</p>` : ''}</div>
-    <div class="acts"><a class="go" href="${esc(a.url)}" target="_blank" rel="noopener" aria-label="${esc(a.name)} ${label}">${label}</a>${qr ? `<button class="qr" type="button" data-qr="${i}" aria-label="${esc(a.name)} QR 크게 보기">QR</button>` : ''}<button class="qr" type="button" data-how="${i}" aria-label="${esc(a.name)} 사용 안내">${a.kind==='copy'?'사본·배포 안내':a.kind==='pc'?'사용 안내':'수업 안내'}</button>${more}</div>
+    <div class="acts"><a class="go" href="${esc(a.url)}" target="_blank" rel="noopener" aria-label="${esc(a.name)} ${label}">${label}</a>${qr ? `<button class="qr" type="button" data-qr="${i}" aria-label="${esc(a.name)} QR 크게 보기">${a.qrUrl?'학생 QR':'QR'}</button>` : ''}<button class="qr" type="button" data-how="${i}" aria-label="${esc(a.name)} 사용 안내">${a.kind==='copy'?'사본·배포 안내':a.kind==='pc'?'사용 안내':'수업 안내'}</button>${more}</div>
   </article>`;
 }
 
