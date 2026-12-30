@@ -44,6 +44,7 @@ const APPS = [
   { zone: 'book', img: 'arrow', name: '화살표 길 찾기 코딩', key: '저학년 블록코딩', desc: '화살표 카드를 순서대로 놓아 강아지를 집까지 보내요. 선생님이 맵을 만들 수도 있어요.', tags: ['1~2학년 SW', '15단계'], url: PAGES + 'arrow-coding/' },
   // 놀이마당
   { zone: 'play', img: 'pose', name: '뼈대 맞추기 대작전', desc: '다가오는 벽의 구멍 모양대로 몸을 맞춰 통과해요. 카메라 영상은 태블릿 밖으로 나가지 않아요.', tags: ['모둠 태블릿 카메라', '교실 TV'], url: 'https://cameragame-physical' + CF, guide: 'https://cameragame-physical' + CF + 'guide.html' },
+  { zone: 'play', img: 'bobsleigh', name: '한마음 봅슬레이', key: '썰매 겨울 동계 올림픽', desc: '모둠이 카메라 앞에서 함께 몸을 기울여 눈길을 내려가요. 갈림길 퀴즈도 고를 수 있고, 카메라 영상은 태블릿 밖으로 나가지 않아요.', tags: ['모둠 태블릿 카메라', '교실 TV'], url: 'https://hanmaeum-bobsleigh' + CF, teacher: 'https://hanmaeum-bobsleigh' + CF + 'tv' },
   { zone: 'play', img: 'bungeo', name: '붕어빵 타이쿤', key: '손 인식', desc: '한 명은 손동작으로 붕어빵을 굽고, 나머지는 문제를 풀어 재료를 모아요.', tags: ['모둠 태블릿 카메라', '교실 TV'], url: 'https://bungeoppang' + CF, guide: 'https://bungeoppang' + CF + 'guide.html' },
   { zone: 'play', img: 'quizrace', name: '퀴즈 레이스', key: '달리기', desc: '4지선다 문제를 맞힐 때마다 내 캐릭터가 3D 트랙을 달려요.', tags: ['학생 각자 기기', '단원 정리'], url: PAGES + 'quiz_race/', teacher: PAGES + 'quiz_race/teacher.html' },
   { zone: 'play', img: 'kong', name: '우리 반 콩콩 달리기', desc: '학생 명단으로 자동 달리기 경주를 열어요. 발표 순서와 모둠을 정할 때 좋아요.', tags: ['전자칠판', '순서 정하기'], noqr: true, url: PAGES + 'classroom_race/' },
@@ -266,6 +267,18 @@ const lessons = {
       "책상과 가방을 치우고 양팔을 벌려도 서로 닿지 않게 서요.",
       "교사는 화면에 방 번호를 띄우고 모둠은 태블릿 연습에서 머리와 발끝 인식을 확인해요.",
       "한 번에 한 명씩 움직이고 힘들면 멈춰요. 사용 후 카메라 탭을 닫아요."
+    ]
+  },
+  "bobsleigh": {
+    "grades": "123456",
+    "subject": "체육 전교과",
+    "activity": "모둠",
+    "minutes": 15,
+    "devices": "태블릿 카메라 전자칠판",
+    "steps": [
+      "교사는 선생님 화면에서 방을 만들고 놀이(몸놀이·갈림길 퀴즈)와 난이도, 코스를 골라요.",
+      "모둠은 TV의 QR로 들어가 탈 사람 수를 고르고, 모두의 윗몸이 카메라에 나오게 자리를 맞춰요.",
+      "출발할 때 팔을 흔들어 밀고, 화살표 쪽으로 함께 몸을 기울여요. 옆 친구와 부딪히지 않게 간격을 두세요."
     ]
   },
   "bungeo": {
