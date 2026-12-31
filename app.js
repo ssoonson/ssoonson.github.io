@@ -228,7 +228,7 @@ const lessons = {
     "minutes": 10,
     "devices": "PC 태블릿",
     "steps": [
-      "먼저 혼자 풀기에서 문장에 맞는 낱말을 골라요.",
+      "혼자 풀기에서 학년을 고르고 10문제를 풀어요. 틀리면 힌트를 보고 다시 골라요.",
       "외부 AI 대화는 선택 사항이에요. 이름, 학교, 연락처를 입력하지 않아요.",
       "답변이 정확한지 국어사전이나 선생님과 확인하고 새 문장을 만들어요."
     ]
@@ -435,7 +435,7 @@ for (const a of APPS) {
       a.tip='여기서 여는 QR은 학생 화면 체험용이에요. 여러 기기로 함께하려면 학급 방에서 만든 QR을 사용하세요.'; break;
     case 'tradekorea': a.extra=['교사용 TXT 평가',a.url+'assessment.html']; break;
     case 'spell':
-      a.url+='practice.html'; a.open='혼자 풀기'; a.tags=['맞춤법 3문제','AI 선택'];
+      a.url+='practice.html'; a.open='혼자 풀기'; a.tags=['맞춤법 60문장','AI 선택'];
       a.desc='헷갈리는 맞춤법을 혼자 연습해요. AI 대화는 안내를 읽고 선택할 수 있어요.'; break;
     case 'quizrace': case 'kong': a.extra=['2D로 열기',a.url+'?mode=2d']; break;
     case 'desk': a.open='일정 체험'; a.desc='바탕화면에 오늘 할 일과 일주일 일정을 보여 주는 Windows 위젯이에요. 웹에서 예시로 체험해요.';break;
